@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>NearLink — Download</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #080808;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+}
+
+.container {
+    width: 100%;
+    max-width: 410px;
+    animation: appear .6s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    width: 68px;
+    height: 68px;
+    border: 1px solid #333;
+    border-radius: 21px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0 auto 19px;
+    background: #111;
+}
+
+.header h1 {
+    font-size: 33px;
+    letter-spacing: -1.5px;
+}
+
+.header p {
+    color: #666;
+    font-size: 10px;
+    margin-top: 9px;
+    letter-spacing: 2.5px;
+}
+
+/* CARD */
+
+.card {
+    background: #111;
+    border: 1px solid #242424;
+    border-radius: 21px;
+    padding: 23px;
+}
+
+.card h2 {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.description {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* SOCIAL BUTTONS */
+
+.social-btn {
+    width: 100%;
+    min-height: 67px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    background: #080808;
+    border: 1px solid #303030;
+    border-radius: 14px;
+
+    color: #fff;
+    cursor: pointer;
+    margin-bottom: 12px;
+
+    transition:
+        background .35s ease,
+        color .35s ease,
+        border-color .35s ease,
+        transform .2s ease;
+}
+
+.social-btn:hover:not(:disabled) {
+    border-color: #666;
+    transform: translateY(-2px);
+}
+
+.social-btn:disabled {
+    cursor: default;
+}
+
+.social-icon {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #202020;
+    border-radius: 11px;
+    font-size: 20px;
+}
+
+.social-text {
+    flex: 1;
+    text-align: left;
+}
+
+.social-text strong {
+    display: block;
+    font-size: 14px;
+}
+
+.social-text small {
+    display: block;
+    color: #777;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* CIRCULAR TIMER */
+
+.timer-circle {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    position: relative;
+
+    background: conic-gradient(
+        #fff 0deg,
+        #303030 0deg
+    );
+
+    transition: background .3s linear;
+}
+
+.timer-circle::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    background: #080808;
+    border-radius: 50%;
+}
+
+.timer-circle span {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* COMPLETED */
+
+.social-btn.completed {
+    background: #fff;
+    color: #080808;
+    border-color: #fff;
+}
+
+.social-btn.completed .social-icon {
+    background: #eee;
+    color: #080808;
+}
+
+.social-btn.completed .social-text small {
+    color: #777;
+}
+
+.social-btn.completed .timer-circle {
+    background: #111;
+}
+
+.social-btn.completed .timer-circle::before {
+    background: white;
+}
+
+.social-btn.completed .timer-circle span {
+    color: #080808;
+}
+
+/* CONFIRM BUTTON */
+
+.confirm-btn {
+    width: 100%;
+    height: 56px;
+    margin-top: 10px;
+
+    background: #080808;
+    border: 1px solid #303030;
+    border-radius: 14px;
+
+    color: #666;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: not-allowed;
+
+    transition: .35s ease;
+}
+
+.confirm-btn.ready {
+    background: #fff;
+    color: #080808;
+    border-color: #fff;
+    cursor: pointer;
+}
+
+.confirm-btn.ready:hover {
+    background: #ddd;
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: #555;
+    font-size: 10px;
+    margin-top: 25px;
+    letter-spacing: 1.5px;
+}
+
+/* DOWNLOAD SCREEN */
+
+.download-screen {
+    display: none;
+    text-align: center;
+    animation: appear .5s ease;
+}
+
+.download-icon {
+    width: 88px;
+    height: 88px;
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 25px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 39px;
+    font-weight: 800;
+
+    margin: 0 auto 26px;
+}
+
+.download-screen h2 {
+    font-size: 28px;
+    margin-bottom: 11px;
+}
+
+.download-screen p {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.download-btn {
+    display: block;
+    width: 100%;
+    padding: 19px;
+    background: #fff;
+    color: #080808;
+    border-radius: 14px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 750;
+    transition: .2s;
+}
+
+.download-btn:hover {
+    background: #ddd;
+    transform: translateY(-2px);
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #777;
+    margin-top: 22px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* MOBILE */
+
+@media(max-width: 380px) {
+    .card {
+        padding: 17px;
+    }
+
+    .header h1 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <!-- MAIN SCREEN -->
+
+    <section id="mainScreen">
+
+        <header class="header">
+            <div class="logo">N</div>
+
+            <h1>NearLink</h1>
+
+            <p>OFFICIAL APPLICATION</p>
+        </header>
+
+        <div class="card">
+
+            <h2>Получить приложение</h2>
+
+            <p class="description">
+                Посети наши социальные страницы.
+                После завершения ожидания ты сможешь
+                получить доступ к скачиванию NearLink.
+            </p>
+
+            <!-- TELEGRAM -->
+
+            <button class="social-btn"
+                    id="telegramBtn"
+                    onclick="startTimer('telegram')">
+
+                <div class="social-icon">✈</div>
+
+                <div class="social-text">
+                    <strong>Telegram</strong>
+                    <small>@kaguya_2_0_bots</small>
+                </div>
+
+                <div class="timer-circle" id="telegramCircle">
+                    <span id="telegramTimer">↗</span>
+                </div>
+
+            </button>
+
+            <!-- TIKTOK -->
+
+            <button class="social-btn"
+                    id="tiktokBtn"
+                    onclick="startTimer('tiktok')">
+
+                <div class="social-icon">♪</div>
+
+                <div class="social-text">
+                    <strong>TikTok</strong>
+                    <small>@alkon191</small>
+                </div>
+
+                <div class="timer-circle" id="tiktokCircle">
+                    <span id="tiktokTimer">↗</span>
+                </div>
+
+            </button>
+
+            <!-- CONFIRM -->
+
+            <button class="confirm-btn"
+                    id="confirmBtn"
+                    disabled
+                    onclick="confirmAccess()">
+
+                Подтвердить
+
+            </button>
+
+        </div>
+
+        <footer class="footer">
+            NEARLINK © 2026
+        </footer>
+
+    </section>
+
+    <!-- DOWNLOAD SCREEN -->
+
+    <section class="download-screen" id="downloadScreen">
+
+        <div class="download-icon">N</div>
+
+        <h2>Всё готово!</h2>
+
+        <p>
+            Спасибо за интерес к NearLink.<br>
+            Теперь приложение доступно для скачивания.
+        </p>
+
+        <a class="download-btn"
+           href="./app/NearLink.apk"
+           download="NearLink.apk">
+
+            ↓ &nbsp; Скачать NearLink.apk
+
+        </a>
+
+        <button class="back-btn" onclick="goBack()">
+            ← Вернуться назад
+        </button>
+
+        <footer class="footer">
+            NEARLINK © 2026
+        </footer>
+
+    </section>
+
+</main>
+
+<script>
+
+const WAIT_TIME = 20;
+
+const completed = {
+    telegram: false,
+    tiktok: false
+};
+
+const running = {
+    telegram: false,
+    tiktok: false
+};
+
+const timers = {};
+
+function startTimer(platform) {
+
+    if (running[platform] || completed[platform]) {
+        return;
+    }
+
+    running[platform] = true;
+
+    const isTelegram = platform === "telegram";
+
+    const url = isTelegram
+        ? "https://t.me/kaguya_2_0_bots"
+        : "https://www.tiktok.com/@alkon191";
+
+    const button = document.getElementById(
+        platform + "Btn"
+    );
+
+    const timerText = document.getElementById(
+        platform + "Timer"
+    );
+
+    const circle = document.getElementById(
+        platform + "Circle"
+    );
+
+    let seconds = WAIT_TIME;
+
+    // Open social network
+    window.open(url, "_blank");
+
+    // Initial circle
+    circle.style.background =
+        "conic-gradient(#fff 0deg, #303030 0deg)";
+
+    timerText.textContent = seconds;
+
+    // Countdown
+    timers[platform] = setInterval(() => {
+
+        seconds--;
+
+        const progress =
+            ((WAIT_TIME - seconds) / WAIT_TIME) * 360;
+
+        timerText.textContent = seconds;
+
+        circle.style.background =
+            `conic-gradient(
+                #fff ${progress}deg,
+                #303030 ${progress}deg
+            )`;
+
+        if (seconds <= 0) {
+
+            clearInterval(timers[platform]);
+
+            completed[platform] = true;
+            running[platform] = false;
+
+            button.classList.add("completed");
+
+            timerText.textContent = "✓";
+
+            updateConfirmButton();
+        }
+
+    }, 1000);
+}
+
+// ACTIVATE CONFIRM
+
+function updateConfirmButton() {
+
+    const confirmButton =
+        document.getElementById("confirmBtn");
+
+    if (completed.telegram && completed.tiktok) {
+
+        confirmButton.disabled = false;
+
+        confirmButton.classList.add("ready");
+
+        confirmButton.textContent = "Подтвердить ✓";
+    }
+}
+
+// NEXT SCREEN
+
+function confirmAccess() {
+
+    if (!completed.telegram || !completed.tiktok) {
+        return;
+    }
+
+    document.getElementById("mainScreen")
+        .style.display = "none";
+
+    document.getElementById("downloadScreen")
+        .style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// BACK
+
+function goBack() {
+
+    document.getElementById("downloadScreen")
+        .style.display = "none";
+
+    document.getElementById("mainScreen")
+        .style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>
